@@ -29,14 +29,14 @@ hugo new content posts/my-post/index.md
 
 ## 配置要点（hugo.yaml）
 
-- `baseURL: https://cyanoleaf.pages.dev/`
+- `baseURL: https://cyanoleaf-blog.pages.dev/`
 - 搜索：`outputs.home` 包含 `JSON`，由 PaperMod 内置 Fuse.js 实现
 - 统计：`params.cloudflareAnalyticsToken` 填入 Cloudflare Web Analytics 的 token 后，`layouts/_partials/extend_head.html` 会自动注入 beacon 脚本
 - 评论：暂未启用
 
 ## 部署（Cloudflare Pages）
 
-- 连接 GitHub 仓库 `cyanoleaf`，分支 `main`
+- 连接 GitHub 仓库 `Cyanoleaf/cyanoleaf-blog`，分支 `main`
 - 构建命令：`hugo --gc --minify`
 - 输出目录：`public`
 - 环境变量：`HUGO_VERSION = 0.173.1`

@@ -1,0 +1,59 @@
+/* ===== 全站背景壁纸（static/images/miku.png） ===== */
+:root {
+    --wallpaper-card: rgba(255, 255, 255, 0.84);
+    --wallpaper-border: rgba(255, 255, 255, 0.55);
+}
+
+:root[data-theme="dark"] {
+    --wallpaper-card: rgba(20, 26, 40, 0.78);
+    --wallpaper-border: rgba(255, 255, 255, 0.10);
+}
+
+body {
+    background: var(--theme) url("/images/miku.png") center center / cover no-repeat fixed;
+    min-height: 100vh;
+}
+
+/* 顶部导航：半透明磨砂条，保证文字可读 */
+.header {
+    background: var(--wallpaper-card);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--wallpaper-border);
+}
+
+/* 内容区：半透明磨砂卡片 */
+.main {
+    background: var(--wallpaper-card);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--wallpaper-border);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.22);
+    margin-top: var(--gap);
+    margin-bottom: var(--gap);
+}
+
+/* 页脚：同样的半透明底 */
+.footer {
+    background: var(--wallpaper-card);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--wallpaper-border);
+    border-radius: 12px;
+    margin-bottom: var(--gap);
+}
+
+@media screen and (max-width: 768px) {
+    body {
+        background-attachment: scroll;
+    }
+
+    .main {
+        margin-top: 0;
+        margin-bottom: 0;
+        border-radius: 0;
+        border-left: 0;
+        border-right: 0;
+    }
+}

@@ -29,14 +29,17 @@ hugo new content posts/my-post/index.md
 
 ## 配置要点（hugo.yaml）
 
-- `baseURL: https://cyanoleaf.pages.dev/`（Cloudflare Pages 的 Project name 为 `cyanoleaf`，与仓库名 `cyanoleaf-blog` 无关）
+- `baseURL: https://cyanoleaf.3948526181.workers.dev/`
 - 搜索：`outputs.home` 包含 `JSON`，由 PaperMod 内置 Fuse.js 实现
 - 统计：`params.cloudflareAnalyticsToken` 填入 Cloudflare Web Analytics 的 token 后，`layouts/_partials/extend_head.html` 会自动注入 beacon 脚本
 - 评论：暂未启用
 
-## 部署（Cloudflare Pages）
+## 部署（Cloudflare Workers Builds 静态资源）
 
-- 连接 GitHub 仓库 `Cyanoleaf/cyanoleaf-blog`，分支 `main`
+Cloudflare 新版控制台已不再提供 Pages 创建入口，站点改走 Workers 静态资源（`wrangler.jsonc` 指定 `assets.directory = ./public`）。
+
+- 连接 GitHub 仓库 `Cyanoleaf/cyanoleaf-blog`，分支 `main`，Project name：`cyanoleaf`
 - 构建命令：`hugo --gc --minify`
-- 输出目录：`public`
-- 环境变量：`HUGO_VERSION = 0.173.1`
+- 部署命令：`npx wrangler deploy`（默认）
+- 构建环境变量：`HUGO_VERSION = 0.173.1`（镜像默认 0.147.7，低于 PaperMod 要求的 0.158.0）
+- 线上地址：`https://cyanoleaf.3948526181.workers.dev/`

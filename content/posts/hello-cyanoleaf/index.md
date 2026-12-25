@@ -2,8 +2,6 @@
 title: "你好，CyanoLeaf"
 date: 2026-12-26T00:30:00+08:00
 draft: false
-tags:
-  - 随笔
 categories:
   - 公告
 summary: "CyanoLeaf 博客的第一篇文章：这里会记录技术、学习与生活。"

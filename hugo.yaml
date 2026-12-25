@@ -7,6 +7,10 @@ defaultContentLanguage: zh
 hasCJKLanguage: true
 timeZone: Asia/Shanghai
 
+# 只保留 categories，不启用 tags 分类体系
+taxonomies:
+  category: categories
+
 enableRobotsTXT: true
 enableEmoji: true
 buildDrafts: false

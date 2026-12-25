@@ -15,7 +15,7 @@ summary: "CyanoLeaf 博客的第一篇文章：这里会记录技术、学习与
 
 - 站点生成器：[Hugo](https://gohugo.io/)（extended 版）
 - 主题：[PaperMod](https://github.com/adityatelange/hugo-PaperMod)
-- 托管：Cloudflare Pages
+- 托管：GitHub Pages
 - 写作方式：本地 Markdown + Git 推送
 
 ## 代码块测试

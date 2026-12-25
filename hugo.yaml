@@ -1,0 +1,100 @@
+baseURL: "https://cyanoleaf.pages.dev/"
+title: CyanoLeaf
+theme: PaperMod
+
+locale: zh-CN
+defaultContentLanguage: zh
+hasCJKLanguage: true
+timeZone: Asia/Shanghai
+
+enableRobotsTXT: true
+enableEmoji: true
+buildDrafts: false
+buildFuture: false
+buildExpired: false
+
+pagination:
+  pagerSize: 10
+summaryLength: 70
+
+minify:
+  disableXML: true
+  minifyOutput: true
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+
+menu:
+  main:
+    - identifier: posts
+      name: 文章
+      url: /posts/
+      weight: 10
+    - identifier: archives
+      name: 归档
+      url: /archives/
+      weight: 20
+    - identifier: search
+      name: 搜索
+      url: /search/
+      weight: 30
+    - identifier: tags
+      name: 标签
+      url: /tags/
+      weight: 40
+
+params:
+  env: production
+  title: CyanoLeaf
+  description: "CyanoLeaf 的个人博客"
+  keywords: [CyanoLeaf, 博客, Blog]
+  author: CyanoLeaf
+  DateFormat: "2006-01-02"
+  defaultTheme: auto
+  disableThemeToggle: false
+  disableSpecial1stPost: true
+  disableScrollToTop: false
+  ShowReadingTime: true
+  ShowWordCount: true
+  ShowShareButtons: false
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowRssButtonInSectionTermList: true
+  ShowFullTextinRSS: true
+  UseHugoToc: true
+  showtoc: true
+  tocopen: false
+  hidemeta: false
+  hideSummary: false
+  comments: false
+
+  mainSections:
+    - posts
+
+  homeInfoParams:
+    Title: "Hi, 这里是 CyanoLeaf"
+    Content: "记录技术、学习与生活的地方。"
+
+  fuseOpts:
+    isCaseSensitive: false
+    shouldSort: true
+    location: 0
+    distance: 1000
+    threshold: 0.4
+    minMatchCharLength: 0
+    keys: ["title", "permalink", "summary", "content"]
+
+  # Cloudflare Web Analytics 的 token，在 Cloudflare 后台启用 Web Analytics 后填入
+  cloudflareAnalyticsToken: ""
+
+  socialIcons:
+    - name: rss
+      url: "/index.xml"
+
+  cover:
+    linkFullImages: true
+    responsiveImages: false

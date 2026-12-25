@@ -23,7 +23,7 @@ hugo new content posts/my-post/index.md
 ## 写作约定
 
 - 文章目录：`content/posts/<slug>/index.md`，图片放在同目录，Markdown 里用相对路径引用
-- Front matter 为 YAML：`title / date / draft / tags / categories / summary / cover`
+- Front matter 为 YAML：`title / date / draft / categories / summary / cover`（标签体系已关闭，不再使用 `tags`）
 - 新文章默认 `draft: true`，发布前改为 `false`
 - 独立页面：`content/search.md`（搜索页）、`content/archives.md`（归档页）
 

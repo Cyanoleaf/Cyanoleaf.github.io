@@ -29,17 +29,16 @@ hugo new content posts/my-post/index.md
 
 ## 配置要点（hugo.yaml）
 
-- `baseURL: https://cyanoleaf.3948526181.workers.dev/`
+- `baseURL: https://cyanoleaf.github.io/`
 - 搜索：`outputs.home` 包含 `JSON`，由 PaperMod 内置 Fuse.js 实现
 - 统计：`params.cloudflareAnalyticsToken` 填入 Cloudflare Web Analytics 的 token 后，`layouts/_partials/extend_head.html` 会自动注入 beacon 脚本
 - 评论：暂未启用
 
-## 部署（Cloudflare Workers Builds 静态资源）
+## 部署（GitHub Pages）
 
-Cloudflare 新版控制台已不再提供 Pages 创建入口，站点改走 Workers 静态资源（`wrangler.jsonc` 指定 `assets.directory = ./public`）。
+仓库需为 **Public**，并改名为 `Cyanoleaf.github.io`（用户站点，地址 `https://cyanoleaf.github.io/`）。GitHub Actions 工作流 `.github/workflows/hugo.yml` 在 push 到 `main` 时自动安装 Hugo extended 0.173.1、构建并发布到 GitHub Pages。
 
-- 连接 GitHub 仓库 `Cyanoleaf/cyanoleaf-blog`，分支 `main`，Project name：`cyanoleaf`
-- 构建命令：`hugo --gc --minify`
-- 部署命令：`npx wrangler deploy`（默认）
-- 构建环境变量：`HUGO_VERSION = 0.173.1`（镜像默认 0.147.7，低于 PaperMod 要求的 0.158.0）
-- 线上地址：`https://cyanoleaf.3948526181.workers.dev/`
+- 连接 GitHub 仓库 `Cyanoleaf/Cyanoleaf.github.io`，分支 `main`
+- GitHub 仓库 Settings → Pages → Build and deployment → Source：**GitHub Actions**
+- 工作流中固定 `HUGO_VERSION = 0.173.1`，构建命令 `hugo --gc --minify --baseURL <pages base_url>/`
+- 线上地址：`https://cyanoleaf.github.io/`

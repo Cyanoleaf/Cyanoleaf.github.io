@@ -7,7 +7,6 @@ defaultContentLanguage: zh
 hasCJKLanguage: true
 timeZone: Asia/Shanghai
 
-# 只保留 categories，不启用 tags 分类体系
 taxonomies:
   category: categories
 
@@ -84,7 +83,6 @@ params:
     minMatchCharLength: 0
     keys: ["title", "permalink", "summary", "content"]
 
-  # Cloudflare Web Analytics 的 token，在 Cloudflare 后台启用 Web Analytics 后填入
   cloudflareAnalyticsToken: ""
 
   socialIcons:

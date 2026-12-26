@@ -42,6 +42,7 @@
     --card: rgba(255, 255, 255, 0.04);
     --card-hover: rgba(255, 255, 255, 0.07);
     --quote-bg: rgba(255, 255, 255, 0.04);
+    --click-spark: #e8cf94;
 
     --primary: #ece7dc;
     --content: #d9d3c7;
@@ -749,6 +750,63 @@ details.toc .inner {
 
 :root[data-theme="dark"] .top-link {
     color: #06222a;
+}
+
+/* 点击特效：青色涟漪 + 暖金微粒 */
+.click-fx {
+    position: fixed;
+    z-index: 9999;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+
+.click-fx-ring {
+    position: absolute;
+    left: -14px;
+    top: -14px;
+    width: 28px;
+    height: 28px;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    opacity: 0.75;
+    animation: click-ring 520ms ease-out forwards;
+}
+
+.click-fx-dot {
+    position: absolute;
+    width: var(--size, 4px);
+    height: var(--size, 4px);
+    margin-top: calc(var(--size, 4px) * -0.5);
+    margin-left: calc(var(--size, 4px) * -0.5);
+    border-radius: 50%;
+    background: var(--click-spark, #c99a45);
+    opacity: 0.95;
+    animation: click-dot 640ms cubic-bezier(0.16, 0.84, 0.44, 1) forwards;
+}
+
+@keyframes click-ring {
+    from {
+        transform: scale(0.25);
+        opacity: 0.75;
+    }
+
+    to {
+        transform: scale(2.1);
+        opacity: 0;
+    }
+}
+
+@keyframes click-dot {
+    from {
+        transform: translate(0, 0) scale(1);
+        opacity: 0.95;
+    }
+
+    to {
+        transform: translate(var(--dx), var(--dy)) scale(0.2);
+        opacity: 0;
+    }
 }
 
 /* 移动端 */

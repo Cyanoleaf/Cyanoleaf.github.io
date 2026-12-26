@@ -1,0 +1,36 @@
+{{- if not site.Params.disableClickEffect }}
+<script>
+(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const DOTS = 6;
+    document.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+
+        const host = document.createElement("span");
+        host.className = "click-fx";
+        host.style.left = e.clientX + "px";
+        host.style.top = e.clientY + "px";
+
+        const ring = document.createElement("span");
+        ring.className = "click-fx-ring";
+        host.appendChild(ring);
+
+        for (let i = 0; i < DOTS; i++) {
+            const dot = document.createElement("span");
+            dot.className = "click-fx-dot";
+            const angle = (Math.PI * 2 * i) / DOTS + Math.random() * 0.6;
+            const dist = 18 + Math.random() * 14;
+            const size = 3 + Math.random() * 2.5;
+            dot.style.setProperty("--dx", Math.cos(angle) * dist + "px");
+            dot.style.setProperty("--dy", Math.sin(angle) * dist + "px");
+            dot.style.setProperty("--size", size + "px");
+            host.appendChild(dot);
+        }
+
+        document.body.appendChild(host);
+        setTimeout(() => host.remove(), 750);
+    }, { passive: true });
+})();
+</script>
+{{- end }}
